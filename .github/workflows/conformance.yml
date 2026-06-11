@@ -80,7 +80,7 @@ jobs:
 
       - name: Run unit tests
         run: |
-          python -m pytest test_organ.py -v --tb=short
+          python -m unittest test_organ -v
 
       - name: Check decision shape
         run: |
