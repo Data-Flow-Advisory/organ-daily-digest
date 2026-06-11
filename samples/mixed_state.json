@@ -1,0 +1,31 @@
+{
+  "subscriptions": [
+    {
+      "id": 1,
+      "scope": "global_activity",
+      "recipient_email": "jules@dataflowadvisory.com",
+      "enabled": true,
+      "timezone": "Europe/London",
+      "send_time_local": "07:00",
+      "last_sent_at": "2026-06-10T06:05:00"
+    },
+    {
+      "id": 2,
+      "scope": "ypz_operations",
+      "recipient_email": "ruth@yourpropertyzone.com",
+      "enabled": true,
+      "timezone": "Europe/London",
+      "send_time_local": "08:00",
+      "last_sent_at": "2026-06-11T07:10:00"
+    },
+    {
+      "id": 3,
+      "scope": "property_business_activity",
+      "recipient_email": "tom@dataflowadvisory.com",
+      "enabled": true,
+      "timezone": "Australia/Sydney",
+      "send_time_local": "21:00",
+      "last_sent_at": null
+    }
+  ]
+}
