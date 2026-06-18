@@ -1,0 +1,23 @@
+{
+  "_README": "Typed connection ports for this organ (the Lego studs). See the connection standard: orchestrator/CONNECTORS.md. `name` is the literal key decide() reads under `state` (inputs) / writes under `output` (outputs); `type` names a connection type in the shared vocabulary (types.json) — two ports connect iff their `type` matches.",
+  "_checked": {
+    "_README": "Corpus + OSS freshness manifest read by scripts/corpus_oss_sweep.py (discovery-engine). `corpus_checked` = last verification this organ still mirrors its discovery-engine source module; `oss_checked` = last comparison against the open-source market. Stale dates re-enqueue an audit. See discovery-engine/docs/architecture/corpus-oss-sweep.md.",
+    "corpus_checked": "2026-06-11",
+    "oss_checked": "2026-06-11",
+    "corpus_verdict": "keep",
+    "oss_verdict": "keep",
+    "source_module": "app/services/daily_digest.py",
+    "notes": "CORPUS: not a duplicate. Faithful extraction of the scheduling decision (is_subscription_due + the send_due_digests dispatch loop) from the live 55KB app/services/daily_digest.py; the impure body-build/Claude/mailer stays in the host. Nearest-shaped siblings decide different concerns: organ-sasha-outreach (SDR outbound cadence), organ-notifications (in-app notification triage/dedup), organ-meeting-reminders (meeting-reminder timing), organ-fire-window-* (fleet pacing). organ-daily-rollup-shaped logic (daily_rollup.py) is the 07:00-UK morning roll-up which deliberately does NOT consult is_subscription_due — a different decision. OSS: no adopt. The pure decision (per-subscription local-tz send-time gate + once-per-local-day idempotency keyed on last_sent_at projected into the recipient timezone, fail-soft on malformed records) is bespoke business policy. OSS schedulers (APScheduler, `schedule`, croniter) live on the other side of the I/O boundary — they own the runtime loop/triggering, which is exactly the impure dispatch the organ leaves in the host; adopting one would replace the dispatch loop, not this pure decider."
+  },
+  "inputs": [
+    {"name": "subscriptions", "type": "DigestSubscriptions", "required": true}
+  ],
+  "outputs": [
+    {"name": "due", "type": "DigestDispatch"}
+  ],
+  "_non_ports": {
+    "_README": "Keys decide() reads/writes that are NOT typed connection studs — reference/control fields and diagnostic metadata that travel alongside a port payload but do not couple to another organ. Documented (not minted as new types) to keep the vocabulary from sprawling. See CONNECTORS.md, 'Standard before scale'.",
+    "inputs": ["context.now_utc (reference instant injected for determinism)", "context.default_send_time (HH:MM override, defaults 09:00)"],
+    "outputs": ["skipped (not-due decisions + reason — diagnostic)", "overall (due|idle|unknown — status flag)", "summary (counts)", "now_utc (echo of the anchored instant)"]
+  }
+}

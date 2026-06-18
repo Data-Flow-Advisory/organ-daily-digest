@@ -82,6 +82,19 @@ jobs:
         run: |
           python -m unittest test_organ -v
 
+      - name: Validate ports manifest
+        run: |
+          echo "## ports.json" >> "$GITHUB_STEP_SUMMARY"
+          out="$(python3 ports_validate.py)"
+          echo "$out"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "$out" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run ports tests
+        run: |
+          python -m unittest test_ports -v
+
       - name: Check decision shape
         run: |
           python -c "
